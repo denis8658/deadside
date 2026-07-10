@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deadside WebSocket Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    #log { white-space: pre-wrap; background: #111; color: #0f0; padding: 1rem; border-radius: 8px; min-height: 200px; }
+  </style>
+</head>
+<body>
+  <h1>WebSocket Deadside</h1>
+  <button onclick="connect()">Conectar</button>
+  <button onclick="disconnect()">Desconectar</button>
+  <div id="log"></div>
+
+  <script>
+    let socket;
+    const logEl = document.getElementById('log');
+
+    function log(message) {
+      logEl.textContent += message + '\n';
+    }
+
+    function connect() {
+      if (socket && socket.readyState === WebSocket.OPEN) return;
+      socket = new WebSocket('ws://127.0.0.1:8000/ws/live');
+      socket.onopen = () => log('Conectado ao WebSocket');
+      socket.onmessage = (event) => log('Mensagem recebida: ' + event.data);
+      socket.onerror = (err) => log('Erro: ' + err.message);
+      socket.onclose = () => log('Conexão encerrada');
+    }
+
+    function disconnect() {
+      if (socket) socket.close();
+    }
+  </script>
+</body>
+</html>
