@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from typing import Any, Dict, List
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from app.services.cache import InMemoryCache
@@ -15,6 +16,7 @@ FTP_HOST = os.getenv("DEADSIDE_FTP_HOST", "78.111.102.16")
 FTP_PORT = int(os.getenv("DEADSIDE_FTP_PORT", "28221"))
 FTP_USER = os.getenv("DEADSIDE_FTP_USER", "gpftp12095803634110530")
 FTP_PASSWORD = os.getenv("DEADSIDE_FTP_PASSWORD", "hRaQi8c2")
+CORS_ALLOW_ORIGINS = os.getenv("DEADSIDE_CORS_ALLOW_ORIGINS", "*").split(",")
 
 cache = InMemoryCache()
 ftp_client = DeadsideFTPClient(FTP_HOST, FTP_PORT, FTP_USER, FTP_PASSWORD)
@@ -114,6 +116,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Deadside Monitoring API", version="1.0.0", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ALLOW_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/server/info")

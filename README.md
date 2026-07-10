@@ -116,6 +116,15 @@ curl http://127.0.0.1:8000/players/online
 - DEADSIDE_FTP_PORT
 - DEADSIDE_FTP_USER
 - DEADSIDE_FTP_PASSWORD
+- DEADSIDE_CORS_ALLOW_ORIGINS
+
+Para desenvolvimento local e testes com navegador, você pode definir:
+
+```bash
+DEADSIDE_CORS_ALLOW_ORIGINS=*
+```
+
+A API responderá com cabeçalhos CORS adequados para permitir chamadas do frontend diretamente no navegador.
 
 ## Deploy no Railway
 
