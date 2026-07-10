@@ -117,6 +117,19 @@ curl http://127.0.0.1:8000/players/online
 - DEADSIDE_FTP_USER
 - DEADSIDE_FTP_PASSWORD
 
+## Deploy no Railway
+
+1. Conecte este repositório ao Railway.
+2. Selecione o serviço Python.
+3. O Railway usará automaticamente o arquivo [Procfile](Procfile) para iniciar a aplicação.
+4. Defina as variáveis de ambiente abaixo no painel do Railway:
+   - DEADSIDE_FTP_HOST
+   - DEADSIDE_FTP_PORT
+   - DEADSIDE_FTP_USER
+   - DEADSIDE_FTP_PASSWORD
+
+A aplicação será exposta automaticamente na URL do serviço.
+
 ## Observações
 
 - As senhas do FTP não são expostas nas respostas da API.
