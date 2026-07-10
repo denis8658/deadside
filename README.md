@@ -127,6 +127,7 @@ curl http://127.0.0.1:8000/players/online
    - DEADSIDE_FTP_PORT
    - DEADSIDE_FTP_USER
    - DEADSIDE_FTP_PASSWORD
+   - MISE_PYTHON_GITHUB_ATTESTATIONS=false
 
 A aplicação será exposta automaticamente na URL do serviço.
 
